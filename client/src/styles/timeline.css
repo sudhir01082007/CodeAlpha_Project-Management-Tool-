@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Project Timeline & Gantt View Styles
+   Phase 16: Calendar, Timeline & Project Scheduling System
+   ========================================================================== */
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+}
+
+.timeline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  background-color: var(--bg-main, #f8fafc);
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.timeline-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-sm, 6px);
+  padding: 0.2rem;
+}
+
+.timeline-zoom-btn {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.775rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #64748b);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.timeline-zoom-btn.active {
+  background-color: var(--primary, #6366f1);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Horizontal Scroll Area */
+.timeline-scroll-area {
+  overflow-x: auto;
+  position: relative;
+  min-height: 400px;
+}
+
+.timeline-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 900px;
+}
+
+/* Timeline Header Row (Dates) */
+.timeline-header-row {
+  display: flex;
+  background-color: var(--bg-main, #f8fafc);
+  border-bottom: 2px solid var(--border-color, #e2e8f0);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.timeline-task-title-col {
+  width: 280px;
+  min-width: 280px;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-right: 2px solid var(--border-color, #e2e8f0);
+  background-color: var(--bg-main, #f8fafc);
+  position: sticky;
+  left: 0;
+  z-index: 12;
+}
+
+.timeline-grid-header {
+  display: flex;
+  flex: 1;
+}
+
+.timeline-scale-cell {
+  flex: 1;
+  min-width: 48px;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary, #64748b);
+  border-right: 1px solid var(--border-color, #e2e8f0);
+}
+
+.timeline-scale-cell.today {
+  background-color: #ede9fe;
+  color: var(--primary, #6366f1);
+  font-weight: 700;
+}
+
+/* Task Rows */
+.timeline-row {
+  display: flex;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  align-items: center;
+  min-height: 48px;
+  transition: background-color 0.12s ease;
+}
+
+.timeline-row:hover {
+  background-color: var(--bg-main, #f8fafc);
+}
+
+.timeline-task-info {
+  width: 280px;
+  min-width: 280px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-right: 2px solid var(--border-color, #e2e8f0);
+  background-color: var(--bg-surface, #ffffff);
+  position: sticky;
+  left: 0;
+  z-index: 11;
+}
+
+.timeline-row:hover .timeline-task-info {
+  background-color: var(--bg-main, #f8fafc);
+}
+
+.timeline-task-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-main, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.timeline-task-label:hover {
+  color: var(--primary, #6366f1);
+}
+
+/* Gantt Bar Track */
+.timeline-track-area {
+  flex: 1;
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-gantt-bar {
+  position: absolute;
+  height: 24px;
+  border-radius: 6px;
+  background-color: var(--primary, #6366f1);
+  color: #ffffff;
+  font-size: 0.725rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.timeline-gantt-bar:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  z-index: 5;
+}
+
+.timeline-gantt-bar.completed {
+  background-color: #10b981;
+}
+
+.timeline-gantt-bar.overdue {
+  background-color: #ef4444;
+}
+
+.timeline-gantt-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+}
+
+.timeline-milestone-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+  background-color: #8b5cf6;
+  border: 2px solid #ffffff;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  z-index: 6;
+}
+
+.timeline-milestone-marker:hover {
+  transform: rotate(45deg) scale(1.2);
+}

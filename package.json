@@ -1,0 +1,23 @@
+{
+  "name": "codealpha-project-management-tool",
+  "version": "1.0.0",
+  "description": "CodeAlpha Full Stack Project Management Tool",
+  "private": true,
+  "scripts": {
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "install:server": "npm install --prefix server",
+    "install:client": "npm install --prefix client",
+    "install:all": "npm run install:server && npm run install:client"
+  },
+  "keywords": [
+    "project-management",
+    "react",
+    "express",
+    "mongodb",
+    "socket.io",
+    "full-stack"
+  ],
+  "author": "CodeAlpha Intern",
+  "license": "ISC"
+}
